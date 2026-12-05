@@ -28,3 +28,9 @@ def load_labels(path: str | Path):
 
         data = np.frombuffer(f.read(), dtype=np.uint8)
     return data
+
+
+def one_hot(label, num_classes=10):
+    vec = np.zeros((num_classes, 1))
+    vec[label] = 1.0
+    return vec
